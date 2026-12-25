@@ -3,55 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta name="description" content="Rainier is a private household assistant. A quiet place to ask, create, and keep everyday life in view.">
-  <title>Rainier — A little more room for life</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Welcome to Rainier</title>
   <link rel="stylesheet" href="site.css">
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="wrap header">
-    <a class="brand" href="index.html" aria-label="Rainier home"><span class="brand-mark" aria-hidden="true">R</span> Rainier</a>
-    <nav aria-label="Main navigation"><a href="privacy.html">Privacy</a><a class="nav-entry" href="household.html">Household access <span aria-hidden="true">↗</span></a></nav>
-  </header>
+<body class="welcome">
   <main id="main">
-    <section class="wrap hero" aria-labelledby="welcome">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Your private household assistant</p>
-        <h1 id="welcome">A little more<br>room for life.</h1>
-        <p class="lead">A place to think things through, make something new, and keep everyday life in view. Rainier brings helpful intelligence into your household, with access you control.</p>
-        <div class="actions"><a class="button" href="household.html">Enter your household <span aria-hidden="true">→</span></a><a class="text-link" href="#inside">Meet Rainier</a></div>
-        <p class="fine">Invite-only. Your household stays behind private sign-in.</p>
-      </div>
-      <div class="landscape" aria-hidden="true">
-        <svg viewBox="0 0 500 550" focusable="false">
-          <circle cx="351" cy="119" r="59" fill="#ecbf76"/>
-          <path d="M0 324 130 227 205 285 325 108 500 337V550H0Z" fill="#c6d5cb"/>
-          <path d="m325 108-67 99 46-14 22 14 24-5 24 27Z" fill="#faf8f1"/>
-          <path d="M0 410 150 301 270 408 369 282 500 408V550H0Z" fill="#738e7c"/>
-          <path d="M0 478 117 405 261 491 416 387 500 448V550H0Z" fill="#244c40"/>
-          <path d="M0 529c99-51 145-49 230-8s173 19 270-31v60H0Z" fill="#173e34"/>
+    <div class="lockup">
+      <svg class="summit" viewBox="0 0 80 46" fill="currentColor" aria-hidden="true" focusable="false">
+        <path d="M0 42 30 2l11 15-5 7-6-8-19 26z"/>
+        <path d="M21 42 49 5l29 37H67L49 19 32 42z"/>
+        <path d="m42 42 7-10 8 10z"/>
+      </svg>
+      <h1><span>Welcome to</span>Rainier</h1>
+      <a class="open" href="https://www.rainier.app/" rel="noreferrer">
+        Open Rainier
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M3.5 12h16M13 5l7 7-7 7"/>
         </svg>
-        <span class="landscape-caption">A calmer place to start.</span>
-      </div>
-    </section>
-    <section id="inside" class="wrap inside" aria-labelledby="inside-heading">
-      <p class="eyebrow">One place, a few useful possibilities</p>
-      <h2 id="inside-heading">Ask. Create. Carry on.</h2>
-      <div class="cards">
-        <article><span class="card-number" aria-hidden="true">01</span><h3>A conversation that helps</h3><p>Work through a question, explore an idea, or turn a complicated task into a practical next step.</p></article>
-        <article><span class="card-number" aria-hidden="true">02</span><h3>Space to make things</h3><p>Bring creative ideas into focus, from a first draft to an image project, inside your private Rainier app.</p></article>
-        <article><span class="card-number" aria-hidden="true">03</span><h3>The context you choose</h3><p>Connect supported services when you want their help. Household permissions and account choices determine what Rainier can access.</p></article>
-      </div>
-    </section>
-    <section class="wrap privacy-panel" aria-labelledby="control-heading">
-      <div><p class="eyebrow">Designed around your household</p><h2 id="control-heading">Useful context.<br>Clear boundaries.</h2></div>
-      <div><p>This public website is a welcome page. Your conversations, connected accounts, household information, and security views belong in the authenticated private app.</p><p>Optional Google access is read-only for supported Gmail, Calendar, Drive, Docs, Sheets, Slides, Contacts, and Tasks. Each adult's account stays separate; sharing requires an explicit choice.</p><a class="text-link" href="privacy.html">Read our privacy policy <span aria-hidden="true">→</span></a></div>
-    </section>
-    <section class="wrap closing" aria-labelledby="ready-heading"><h2 id="ready-heading">Already part of the household?</h2><p>Continue to Rainier using your enrolled device and private connection.</p><a class="button" href="household.html">Open household access <span aria-hidden="true">→</span></a></section>
+      </a>
+    </div>
   </main>
-  <footer class="wrap footer"><span class="brand">Rainier Family</span><nav aria-label="Footer navigation"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:contact@rainier.app">Contact</a></nav><p>A private assistant. A public welcome.</p></footer>
+  <footer>
+    <nav aria-label="Legal">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </footer>
 </body>
 </html>

@@ -38,6 +38,8 @@ if __name__ == "__main__":
         assert "default-src 'none'" in page.meta["content-security-policy"]
         assert "form-action 'none'" in page.meta["content-security-policy"]
         for href in page.links:
+            if name == "index.html" and href == "https://www.rainier.app/":
+                continue
             value = urlsplit(href)
             assert not value.netloc and not value.query
             if value.scheme:
