@@ -4,7 +4,6 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
-PRIVATE = "https://rainier-nas.tail03f55a.ts.net:8444/"
 
 
 class Page(HTMLParser):
@@ -31,7 +30,6 @@ class Page(HTMLParser):
 if __name__ == "__main__":
     assert (ROOT / "CNAME").read_text().strip() == "rainier.app"
     assert (ROOT / ".nojekyll").is_file()
-    pages = {}
     for name in ("index.html", "household.html"):
         page = Page()
         page.feed((ROOT / name).read_text())
@@ -41,15 +39,15 @@ if __name__ == "__main__":
         assert "form-action 'none'" in page.meta["content-security-policy"]
         for href in page.links:
             value = urlsplit(href)
-            assert not value.query and not value.username and not value.password
+            assert not value.netloc and not value.query
             if value.scheme:
-                assert href in {PRIVATE, "mailto:contact@rainier.app"}
+                assert href == "mailto:contact@rainier.app"
             elif value.fragment:
                 assert not value.path and value.fragment in page.ids
             else:
                 assert value.path in {"index.html", "household.html", "privacy.html", "terms.html", "site.css"}
                 assert (ROOT / value.path).is_file()
-        pages[name] = page
-    assert PRIVATE in pages["household.html"].links
-    assert PRIVATE not in pages["index.html"].links
+    for resource in ROOT.iterdir():
+        if resource.is_file() and resource.suffix in {".html", ".md", ".css", ".py", ".js"}:
+            assert ".ts" + ".net" not in resource.read_text().lower(), resource.name
     print("Public welcome/access source checks passed; private sign-in remains separate.")
